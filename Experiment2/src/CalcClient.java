@@ -1,6 +1,4 @@
 /*
- * GROUP NAME: Not specified
- *
  * GROUP MEMBERS NAME AND ID:
  * 1. Oliad Dandena - 1786/15
  * 2. Yabets Tinsae - 1040/15
