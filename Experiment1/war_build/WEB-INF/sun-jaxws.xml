@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  sun-jaxws.xml  -  JAX-WS RI endpoint configuration for AddService WAR.
+  Registers the add.AddService class as a SOAP endpoint at URL pattern /add.
+  Tomcat reads this file via the WSServletContextListener declared in web.xml.
+-->
+<endpoints xmlns="http://java.sun.com/xml/ns/jax-ws/ri/runtime"
+           version="2.0">
+    <endpoint
+        name           = "AddService"
+        implementation = "add.AddService"
+        url-pattern    = "/add"
+    />
+</endpoints>

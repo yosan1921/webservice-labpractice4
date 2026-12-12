@@ -1,0 +1,28 @@
+============================================================ 
+ COMPILATION RESULTS - WEB SERVICES LAB PRACTICE 4         
+============================================================ 
+ 
+[1] Experiment 1 - Service (NegativeInputException + AddService + wrappers) 
+    Exit code: 0 
+ 
+[2] Experiment 1 - Client (AddClient.java) 
+    Exit code: 0 
+ 
+[3] Experiment 2 - Service (CalcService.java) 
+    Exit code: 0 
+ 
+[4] Experiment 2 - Client (CalcClient.java) 
+    Exit code: 0 
+ 
+[5] Experiment 3 - Client (RandClient.java) 
+    Exit code: 0 
+ 
+[6] Experiment 3 - Service (RandService.java) 
+    Exit code: 0 
+ 
+[7] Experiment 3 - Publisher (RandPublisher.java) 
+    Exit code: 0 
+ 
+============================================================ 
+ END OF COMPILATION                                          
+============================================================ 

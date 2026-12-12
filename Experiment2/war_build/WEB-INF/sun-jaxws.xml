@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  sun-jaxws.xml - JAX-WS RI endpoint configuration for CalcService WAR.
+  Registers calc.CalcService at URL pattern /calc.
+  Tomcat reads this via WSServletContextListener (declared in web.xml).
+-->
+<endpoints xmlns="http://java.sun.com/xml/ns/jax-ws/ri/runtime"
+           version="2.0">
+    <endpoint
+        name           = "CalcService"
+        implementation = "calc.CalcService"
+        url-pattern    = "/calc"
+    />
+</endpoints>

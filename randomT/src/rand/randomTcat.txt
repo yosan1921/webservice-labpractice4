@@ -1,0 +1,48 @@
+randomTcat
+
+# Correct compilation from project root
+cd project_root/
+javac src/com/company/model/Employee.java
+
+RandPublisher
+C:\tomcat50-jwsdp\webapps\randomTcat\src\rand
+javac src/rand/RandPublisher.java
+
+the command:
+% ant -Dwar.name=products deploy
+does the following:
+• Creates the directory cwd/build, which holds copies of files in directory src and any
+subdirectories
+• Compiles any .java files, in this case acme.Products.java
+• Builds the WAR file, whose major contents are:
+WEB-INF/web.xml
+WEB-INF/classes/acme/Products.class
+WEB-INF/data/new_products.db
+WEB-INF/lib/json.jar
+acme/Products.java
+products.jsp
+In the constructed WAR file:
+• Any .xml file winds up in WEB-INF.
+• Any .jar file winds up in WEB-INF/lib.
+• Any .db file winds up in WEB-INF/data.
+• Any .java or .class file winds up in its package/subdirectory.
+• Other files, such as .jsp files, wind up in the WAR file’s top level.
+
+C:\tomcat50-jwsdp\webapps\randomTcat\build\WEB-INF\classes\rand
+
+Java C:/tomcat50-jwsdp/webapps/randomTcat/build/WEB-INF/classes/rand/RandPublisher
+
+
+
+% curl http://localhost:8888/rs?xsd=1
+% curl http://localhost:8080/randomTcat?xsd=1
+
+% curl http://localhost:8888/rs?wsdl
+% curl http://localhost:8888/rs?wsdl
+
+JDK 1.6 and greater ship with a utility, wsimport, that uses a WSDL to generate Java classes in support of programming a client against the service described in the WSDL.
+Here is how the utility can be used in the current example:
+% wsimport -p client -keep http://localhost:8888/rs?wsdl
+% wsimport -p client -keep http://localhost:8888/rs?wsdl
+
+% wsimport -p client -keep http://localhost:8080/random?wsdl

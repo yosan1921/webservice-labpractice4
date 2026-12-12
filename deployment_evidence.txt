@@ -1,0 +1,158 @@
+=== Experiment 1: AddService WSDL (HTTP 200) ===
+<?xml version="1.0" encoding="UTF-8"?><definitions xmlns:tns="http://add/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://add/" name="AddService">
+  <types>
+    <xsd:schema>
+      <xsd:import namespace="http://add/" schemaLocation="http://localhost:8080/addservice/add?xsd=1"></xsd:import>
+    </xsd:schema>
+  </types>
+  <message name="add">
+    <part type="xsd:int" name="a"></part>
+    <part type="xsd:int" name="b"></part>
+  </message>
+  <message name="addResponse">
+    <part type="xsd:int" name="return"></part>
+  </message>
+  <message name="NegativeInputFault">
+    <part element="tns:NegativeInputFault" name="NegativeInputFault"></part>
+  </message>
+  <portType name="AddService">
+    <operation parameterOrder="a b" name="add">
+      <input message="tns:add"></input>
+      <output message="tns:addResponse"></output>
+      <fault message="tns:NegativeInputFault" name="NegativeInputFault"></fault>
+    </operation>
+  </portType>
+  <binding type="tns:AddService" name="AddServicePortBinding">
+    <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"></soap:binding>
+    <operation name="add">
+      <soap:operation soapAction=""></soap:operation>
+      <input>
+        <soap:body namespace="http://add/" use="literal"></soap:body>
+      </input>
+      <output>
+        <soap:body namespace="http://add/" use="literal"></soap:body>
+      </output>
+      <fault name="NegativeInputFault">
+        <soap:fault use="literal" name="NegativeInputFault"></soap:fault>
+      </fault>
+    </operation>
+  </binding>
+  <service name="AddService">
+    <port binding="tns:AddServicePortBinding" name="AddServicePort">
+      <soap:address location="http://localhost:8080/addservice/add"></soap:address>
+    </port>
+  </service>
+</definitions>
+
+=== Experiment 2: CalcService WSDL (HTTP 200) ===
+<?xml version="1.0" encoding="UTF-8"?><definitions xmlns:tns="http://calc/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://calc/" name="CalcService">
+  <types></types>
+  <message name="add">
+    <part type="xsd:int" name="a"></part>
+    <part type="xsd:int" name="b"></part>
+  </message>
+  <message name="addResponse">
+    <part type="xsd:int" name="return"></part>
+  </message>
+  <message name="multiply">
+    <part type="xsd:int" name="a"></part>
+    <part type="xsd:int" name="b"></part>
+  </message>
+  <message name="multiplyResponse">
+    <part type="xsd:int" name="return"></part>
+  </message>
+  <portType name="CalcService">
+    <operation parameterOrder="a b" name="add">
+      <input message="tns:add"></input>
+      <output message="tns:addResponse"></output>
+    </operation>
+    <operation parameterOrder="a b" name="multiply">
+      <input message="tns:multiply"></input>
+      <output message="tns:multiplyResponse"></output>
+    </operation>
+  </portType>
+  <binding type="tns:CalcService" name="CalcServicePortBinding">
+    <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"></soap:binding>
+    <operation name="add">
+      <soap:operation soapAction=""></soap:operation>
+      <input>
+        <soap:body namespace="http://calc/" use="literal"></soap:body>
+      </input>
+      <output>
+        <soap:body namespace="http://calc/" use="literal"></soap:body>
+      </output>
+    </operation>
+    <operation name="multiply">
+      <soap:operation soapAction=""></soap:operation>
+      <input>
+        <soap:body namespace="http://calc/" use="literal"></soap:body>
+      </input>
+      <output>
+        <soap:body namespace="http://calc/" use="literal"></soap:body>
+      </output>
+    </operation>
+  </binding>
+  <service name="CalcService">
+    <port binding="tns:CalcServicePortBinding" name="CalcServicePort">
+      <soap:address location="http://localhost:8080/calcservice/calc"></soap:address>
+    </port>
+  </service>
+</definitions>
+
+=== Experiment 3: RandService WSDL (HTTP 200) ===
+<?xml version="1.0" encoding="UTF-8"?><definitions xmlns:tns="http://endpoint/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://endpoint/" name="RandService">
+  <types>
+    <xsd:schema>
+      <xsd:import namespace="http://endpoint/" schemaLocation="http://localhost:8080/rand/rand?xsd=1"></xsd:import>
+    </xsd:schema>
+  </types>
+  <message name="next1">
+    <part element="tns:next1" name="parameters"></part>
+  </message>
+  <message name="next1Response">
+    <part element="tns:next1Response" name="parameters"></part>
+  </message>
+  <message name="nextN">
+    <part element="tns:nextN" name="parameters"></part>
+  </message>
+  <message name="nextNResponse">
+    <part element="tns:nextNResponse" name="parameters"></part>
+  </message>
+  <portType name="RandService">
+    <operation name="next1">
+      <input message="tns:next1"></input>
+      <output message="tns:next1Response"></output>
+    </operation>
+    <operation name="nextN">
+      <input message="tns:nextN"></input>
+      <output message="tns:nextNResponse"></output>
+    </operation>
+  </portType>
+  <binding type="tns:RandService" name="RandServicePortBinding">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"></soap:binding>
+    <operation name="next1">
+      <soap:operation soapAction=""></soap:operation>
+      <input>
+        <soap:body use="literal"></soap:body>
+      </input>
+      <output>
+        <soap:body use="literal"></soap:body>
+      </output>
+    </operation>
+    <operation name="nextN">
+      <soap:operation soapAction=""></soap:operation>
+      <input>
+        <soap:body use="literal"></soap:body>
+      </input>
+      <output>
+        <soap:body use="literal"></soap:body>
+      </output>
+    </operation>
+  </binding>
+  <service name="RandService">
+    <port binding="tns:RandServicePortBinding" name="RandServicePort">
+      <soap:address location="http://localhost:8080/rand/rand"></soap:address>
+    </port>
+  </service>
+</definitions>
+

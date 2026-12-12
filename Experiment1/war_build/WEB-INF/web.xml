@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE web-app
+    PUBLIC "-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN"
+    "http://java.sun.com/dtd/web-app_2_3.dtd">
+<!--
+  web.xml  -  Deployment descriptor for the AddService WAR (Experiment 1).
+  Registers the JAX-WS servlet listener and servlet so Tomcat can serve
+  the SOAP endpoint.  The url-pattern /add maps requests to AddService.
+-->
+<web-app>
+    <display-name>AddService Web Application - Experiment 1</display-name>
+    <description>JAX-WS SOAP Addition Web Service</description>
+
+    <!-- JAX-WS RI Context Listener: initializes the SOAP endpoints -->
+    <listener>
+        <listener-class>
+            com.sun.xml.ws.transport.http.servlet.WSServletContextListener
+        </listener-class>
+    </listener>
+
+    <!-- JAX-WS RI Servlet: routes HTTP requests to SOAP endpoints -->
+    <servlet>
+        <servlet-name>AddService</servlet-name>
+        <servlet-class>
+            com.sun.xml.ws.transport.http.servlet.WSServlet
+        </servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>AddService</servlet-name>
+        <url-pattern>/add</url-pattern>
+    </servlet-mapping>
+
+    <session-config>
+        <session-timeout>60</session-timeout>
+    </session-config>
+</web-app>

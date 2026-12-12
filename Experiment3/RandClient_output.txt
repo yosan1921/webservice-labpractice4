@@ -1,0 +1,13 @@
+=== RandService Client - Experiment 3 ===
+
+next1() result:
+427366636
+
+nextN(4) results:
+371150968
+1262204155
+932877991
+-1599545586
+
+=== Done ===
+
